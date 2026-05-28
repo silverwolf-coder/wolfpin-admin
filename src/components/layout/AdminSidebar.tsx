@@ -10,6 +10,9 @@ import {
   Sparkles,
   Users,
   UserCog,
+  Coins,
+  HandCoins,
+  FileText,
 } from "lucide-react";
 import { NavLink } from "react-router-dom";
 
@@ -51,6 +54,12 @@ const adminMenus = [
     icon: ShoppingBag,
   },
   {
+    id: "transactions",
+    label: "Transactions",
+    href: "/admin/transactions",
+    icon: FileText,
+  },
+  {
     id: "payments",
     label: "Payments",
     href: "/admin/payment-methods",
@@ -72,6 +81,24 @@ const adminMenus = [
     id: "referrals",
     label: "Referrals",
     href: "/admin/referrals",
+    icon: Sparkles,
+  },
+  {
+    id: "commissions",
+    label: "Commissions",
+    href: "/admin/referrals/commissions",
+    icon: HandCoins,
+  },
+  {
+    id: "points",
+    label: "Point Settings",
+    href: "/admin/settings/points",
+    icon: Coins,
+  },
+  {
+    id: "referral-settings",
+    label: "Referral Settings",
+    href: "/admin/settings/referrals",
     icon: Sparkles,
   },
   {
@@ -116,10 +143,9 @@ export function AdminSidebar() {
                   to={menu.href}
                   end={menu.href === "/admin"}
                   className={({ isActive }) =>
-                    `flex items-center gap-3 rounded-2xl px-4 py-3 text-sm font-bold transition ${
-                      isActive
-                        ? "border border-pink-300/30 bg-pink-400/10 text-pink-300 shadow-lg shadow-pink-950/20"
-                        : "text-slate-400 hover:bg-white/10 hover:text-white"
+                    `flex items-center gap-3 rounded-2xl px-4 py-3 text-sm font-bold transition ${isActive
+                      ? "border border-pink-300/30 bg-pink-400/10 text-pink-300 shadow-lg shadow-pink-950/20"
+                      : "text-slate-400 hover:bg-white/10 hover:text-white"
                     }`
                   }
                 >

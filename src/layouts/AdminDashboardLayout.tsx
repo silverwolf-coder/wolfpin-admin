@@ -36,6 +36,11 @@ const mobileAdminMenus = [
     href: "/admin/orders",
   },
   {
+    id: "transactions",
+    label: "Transactions",
+    href: "/admin/transactions",
+  },
+  {
     id: "payments",
     label: "Payments",
     href: "/admin/payment-methods",
@@ -54,6 +59,21 @@ const mobileAdminMenus = [
     id: "referrals",
     label: "Referrals",
     href: "/admin/referrals",
+  },
+  {
+    id: "commissions",
+    label: "Referral Commissions",
+    href: "/admin/referrals/commissions",
+  },
+  {
+    id: "point-settings",
+    label: "Point Settings",
+    href: "/admin/settings/points",
+  },
+  {
+    id: "referral-settings",
+    label: "Referral Settings",
+    href: "/admin/settings/referrals",
   },
   {
     id: "settings",
@@ -97,10 +117,9 @@ export function AdminDashboardLayout() {
                   end={menu.href === "/admin"}
                   onClick={() => setIsMobileMenuOpen(false)}
                   className={({ isActive }) =>
-                    `rounded-2xl px-4 py-3 text-sm font-bold transition ${
-                      isActive
-                        ? "border border-pink-300/30 bg-pink-400/10 text-pink-300"
-                        : "border border-white/10 bg-white/[0.04] text-slate-300"
+                    `rounded-2xl px-4 py-3 text-sm font-bold transition ${isActive
+                      ? "border border-pink-300/30 bg-pink-400/10 text-pink-300"
+                      : "border border-white/10 bg-white/[0.04] text-slate-300"
                     }`
                   }
                 >

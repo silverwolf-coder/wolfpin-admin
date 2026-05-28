@@ -12,14 +12,47 @@ export interface Promo {
   title: string;
   code: string;
   description: string;
+
   promoType: PromoType;
   discountType: DiscountType;
   discountValue: number;
-  maxDiscountAmount?: number;
+
+  maxDiscountAmount: number;
   minTransactionAmount: number;
-  usageLimit?: number;
+
+  usageLimit: number;
   usedCount: number;
+
   startsAt: string;
   endsAt: string;
+
   isActive: boolean;
+
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface PromoForm {
+  title: string;
+  code: string;
+  description: string;
+
+  promoType: PromoType;
+  discountType: DiscountType;
+  discountValue: number;
+
+  maxDiscountAmount: number;
+  minTransactionAmount: number;
+
+  usageLimit: number;
+
+  startsAt: string;
+  endsAt: string;
+
+  isActive: boolean;
+}
+
+export interface PromoValidationResult {
+  isValid: boolean;
+  errors: Partial<Record<keyof PromoForm, string>>;
 }

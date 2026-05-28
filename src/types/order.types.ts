@@ -1,3 +1,5 @@
+import type { PaymentGateway, TopupSupplier } from "./provider.types";
+
 export type PaymentStatus =
   | "waiting_payment"
   | "paid"
@@ -17,6 +19,49 @@ export type OrderStatus =
   | "completed"
   | "failed"
   | "cancelled";
+
+export interface PaymentTransaction {
+  id: string;
+  orderId: string;
+
+  gateway: PaymentGateway;
+  providerReference: string;
+  providerChannelCode: string;
+
+  paymentUrl?: string;
+  qrString?: string;
+  virtualAccountNumber?: string;
+
+  amount: number;
+  status: PaymentStatus;
+
+  rawResponse: string;
+  expiredAt: string;
+  paidAt?: string;
+
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface TopupTransaction {
+  id: string;
+  orderId: string;
+
+  supplier: TopupSupplier;
+  providerTransactionId: string;
+  providerProductCode: string;
+  providerPackageCode: string;
+
+  gameUserId: string;
+  serverId?: string;
+
+  status: FulfillmentStatus;
+  message: string;
+  rawResponse: string;
+
+  createdAt: string;
+  updatedAt: string;
+}
 
 export interface Order {
   id: string;
@@ -41,6 +86,9 @@ export interface Order {
   paymentMethodId: string;
   paymentMethodName: string;
 
+  primarySupplier: TopupSupplier;
+  backupSupplier: TopupSupplier;
+
   itemPrice: number;
   vatRate: number;
   vatAmount: number;
@@ -51,6 +99,9 @@ export interface Order {
   paymentStatus: PaymentStatus;
   fulfillmentStatus: FulfillmentStatus;
   orderStatus: OrderStatus;
+
+  paymentTransaction?: PaymentTransaction;
+  topupTransaction?: TopupTransaction;
 
   createdAt: string;
   updatedAt: string;

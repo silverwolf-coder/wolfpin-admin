@@ -6,15 +6,24 @@ export interface Referral {
   createdAt: string;
 }
 
+export type ReferralCommissionType = "percentage" | "fixed_amount" | "points";
+
+export type ReferralCommissionStatus =
+  | "pending"
+  | "approved"
+  | "paid"
+  | "cancelled";
+
 export interface ReferralCommission {
   id: string;
   referrerUserId: string;
   referredUserId: string;
   orderId: string;
-  commissionType: "percentage" | "fixed_amount" | "points";
+  orderNumber: string;
+  commissionType: ReferralCommissionType;
   commissionValue: number;
   commissionAmount: number;
-  status: "pending" | "approved" | "paid" | "cancelled";
+  status: ReferralCommissionStatus;
   createdAt: string;
   paidAt?: string;
 }

@@ -5,6 +5,35 @@ import { AdminDashboardLayout } from "../layouts/AdminDashboardLayout";
 import { AdminLoginPage } from "../pages/auth/AdminLoginPage";
 import { AdminDashboardPage } from "../pages/dashboard/AdminDashboardPage";
 import { PlaceholderPage } from "../pages/PlaceholderPage";
+import { GameCreatePage } from "../pages/games/GameCreatePage";
+import { GameEditPage } from "../pages/games/GameEditPage";
+import { GameListPage } from "../pages/games/GameListPage";
+import { VoucherCreatePage } from "../pages/vouchers/VoucherCreatePage";
+import { VoucherEditPage } from "../pages/vouchers/VoucherEditPage";
+import { VoucherListPage } from "../pages/vouchers/VoucherListPage";
+import { VoucherPackagePage } from "../pages/vouchers/VoucherPackagePage";
+import { PaymentMethodCreatePage } from "../pages/payments/PaymentMethodCreatePage";
+import { PaymentMethodEditPage } from "../pages/payments/PaymentMethodEditPage";
+import { PaymentMethodListPage } from "../pages/payments/PaymentMethodListPage";
+import { BannerCreatePage } from "../pages/banners/BannerCreatePage";
+import { BannerEditPage } from "../pages/banners/BannerEditPage";
+import { BannerListPage } from "../pages/banners/BannerListPage";
+import { PromoCreatePage } from "../pages/promos/PromoCreatePage";
+import { PromoEditPage } from "../pages/promos/PromoEditPage";
+import { PromoListPage } from "../pages/promos/PromoListPage";
+import { EmployeeCreatePage } from "../pages/employees/EmployeeCreatePage";
+import { EmployeeEditPage } from "../pages/employees/EmployeeEditPage";
+import { EmployeeListPage } from "../pages/employees/EmployeeListPage";
+import { UserDetailPage } from "../pages/users/UserDetailPage";
+import { UserListPage } from "../pages/users/UserListPage";
+import { ReferralCommissionPage } from "../pages/referrals/ReferralCommissionPage";
+import { ReferralListPage } from "../pages/referrals/ReferralListPage";
+import { PointSettingPage } from "../pages/settings/PointSettingPage";
+import { ReferralSettingPage } from "../pages/settings/ReferralSettingPage";
+import { TaxSettingPage } from "../pages/settings/TaxSettingPage";
+import { OrderDetailPage } from "../pages/orders/OrderDetailPage";
+import { OrderListPage } from "../pages/orders/OrderListPage";
+import { TransactionReportPage } from "../pages/transactions/TransactionReportPage";
 
 function PublicLoginRoute() {
   const isAuthenticated = AdminAuthService.isAuthenticated();
@@ -38,138 +67,119 @@ export const router = createBrowserRouter([
           },
           {
             path: "games",
-            element: (
-              <PlaceholderPage
-                title="Game Management"
-                description="CRUD game, gambar game, banner game, status aktif, dan sort order."
-              />
-            ),
+            element: <GameListPage />,
           },
           {
             path: "games/create",
-            element: (
-              <PlaceholderPage
-                title="Create Game"
-                description="Form tambah game baru."
-              />
-            ),
+            element: <GameCreatePage />,
           },
           {
             path: "games/:gameId/edit",
-            element: (
-              <PlaceholderPage
-                title="Edit Game"
-                description="Form edit game."
-              />
-            ),
+            element: <GameEditPage />,
           },
           {
             path: "vouchers",
-            element: (
-              <PlaceholderPage
-                title="Voucher Management"
-                description="CRUD voucher product dan package nominal."
-              />
-            ),
+            element: <VoucherListPage />,
           },
           {
             path: "vouchers/create",
-            element: (
-              <PlaceholderPage
-                title="Create Voucher"
-                description="Form tambah voucher product."
-              />
-            ),
+            element: <VoucherCreatePage />,
           },
           {
             path: "vouchers/:voucherId/edit",
-            element: (
-              <PlaceholderPage
-                title="Edit Voucher"
-                description="Form edit voucher product."
-              />
-            ),
+            element: <VoucherEditPage />,
           },
           {
             path: "vouchers/:voucherId/packages",
-            element: (
-              <PlaceholderPage
-                title="Voucher Packages"
-                description="Kelola nominal, harga, VAT, point, dan provider package code."
-              />
-            ),
+            element: <VoucherPackagePage />,
           },
           {
             path: "banners",
-            element: (
-              <PlaceholderPage
-                title="Banner Management"
-                description="CRUD banner homepage, promo, checkout, dan dashboard."
-              />
-            ),
+            element: <BannerListPage />,
+          },
+          {
+            path: "banners/create",
+            element: <BannerCreatePage />,
+          },
+          {
+            path: "banners/:bannerId/edit",
+            element: <BannerEditPage />,
           },
           {
             path: "promos",
-            element: (
-              <PlaceholderPage
-                title="Promo Management"
-                description="CRUD promo, kode voucher, diskon percentage/fixed, limit, dan periode."
-              />
-            ),
+            element: <PromoListPage />,
+          },
+          {
+            path: "promos/create",
+            element: <PromoCreatePage />,
+          },
+          {
+            path: "promos/:promoId/edit",
+            element: <PromoEditPage />,
           },
           {
             path: "orders",
-            element: (
-              <PlaceholderPage
-                title="Order Management"
-                description="Kelola order, payment status, dan top up provider status."
-              />
-            ),
+            element: <OrderListPage />,
+          },
+          {
+            path: "orders/:orderId",
+            element: <OrderDetailPage />,
+          },
+          {
+            path: "transactions",
+            element: <TransactionReportPage />,
           },
           {
             path: "payment-methods",
-            element: (
-              <PlaceholderPage
-                title="Payment Method Management"
-                description="CRUD payment method, provider code, fee, dan active status."
-              />
-            ),
+            element: <PaymentMethodListPage />,
+          },
+          {
+            path: "payment-methods/create",
+            element: <PaymentMethodCreatePage />,
+          },
+          {
+            path: "payment-methods/:paymentMethodId/edit",
+            element: <PaymentMethodEditPage />,
           },
           {
             path: "users",
-            element: (
-              <PlaceholderPage
-                title="User Management"
-                description="CRUD user customer, points, referral code, dan status akun."
-              />
-            ),
+            element: <UserListPage />,
+          },
+          {
+            path: "users/:userId",
+            element: <UserDetailPage />,
           },
           {
             path: "employees",
-            element: (
-              <PlaceholderPage
-                title="Employee Management"
-                description="CRUD employee/admin, role, dan status aktif."
-              />
-            ),
+            element: <EmployeeListPage />,
+          },
+          {
+            path: "employees/create",
+            element: <EmployeeCreatePage />,
+          },
+          {
+            path: "employees/:employeeId/edit",
+            element: <EmployeeEditPage />,
           },
           {
             path: "referrals",
-            element: (
-              <PlaceholderPage
-                title="Referral Management"
-                description="Lihat referral user, referral code, dan referred users."
-              />
-            ),
+            element: <ReferralListPage />,
+          },
+          {
+            path: "referrals/commissions",
+            element: <ReferralCommissionPage />,
           },
           {
             path: "settings/tax",
-            element: (
-              <PlaceholderPage
-                title="Tax / VAT Settings"
-                description="Atur VAT global yang dipakai untuk harga voucher."
-              />
-            ),
+            element: <TaxSettingPage />,
+          },
+          {
+            path: "settings/points",
+            element: <PointSettingPage />,
+          },
+          {
+            path: "settings/referrals",
+            element: <ReferralSettingPage />,
           },
         ],
       },

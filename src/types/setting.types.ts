@@ -3,13 +3,15 @@ export interface TaxSetting {
   name: string;
   rate: number;
   isActive: boolean;
+  updatedAt: string;
 }
 
 export interface PointSetting {
   id: string;
-  pointsPerAmount: number;
   amountStep: number;
+  pointsPerStep: number;
   isActive: boolean;
+  updatedAt: string;
 }
 
 export interface ReferralSetting {
@@ -19,4 +21,5 @@ export interface ReferralSetting {
   rewardPointsForReferrer: number;
   rewardPointsForReferred: number;
   isActive: boolean;
+  updatedAt: string;
 }
